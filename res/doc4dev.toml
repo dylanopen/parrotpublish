@@ -1,0 +1,11 @@
+markdown-extensions = ["md", "markdown", "mdx", "commonmark", "cmark"]
+
+[directories]
+docs = "docs"
+output = "build"
+static = "static"
+
+[ignore]
+dotfiles = true
+paths = []
+extensions = ["json"]
