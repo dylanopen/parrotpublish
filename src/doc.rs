@@ -5,14 +5,12 @@ pub struct Doc {
     pub outlinks: Vec<String>,
 }
 
-
 impl Doc {
-    pub fn new(markdown: String) -> Doc  {
+    pub fn new(markdown: String) -> Doc {
         Doc {
             markdown,
             inlinks: Vec::new(),
             outlinks: Vec::new(),
         }
     }
-
 }

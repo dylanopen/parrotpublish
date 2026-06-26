@@ -6,7 +6,14 @@ pub fn should_ignore_doc(path: &Path, config: &Config) -> bool {
     if path.is_dir() {
         return true;
     }
-    if !config.markdown_extensions.contains(&path.extension().unwrap_or_default().to_str().unwrap_or_default().to_owned()) {
+    if !config.markdown_extensions.contains(
+        &path
+            .extension()
+            .unwrap_or_default()
+            .to_str()
+            .unwrap_or_default()
+            .to_owned(),
+    ) {
         return true;
     }
     should_ignore_static(path, config)

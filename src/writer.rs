@@ -8,7 +8,7 @@ use crate::doc::Doc;
 pub fn write_html(name: &str, doc: &Doc, config: &Config, template: &str) {
     let html_content = md_to_html(&doc.markdown);
     let html = template
-        .replace("{{{{title}}", name)
+        .replace("{{title}}", name)
         .replace("{{content}}", &html_content)
         .replace("{{inlinks}}", &doc.inlinks.join("\n"))
         .replace("{{outlinks}}", &doc.outlinks.join("\n"));
