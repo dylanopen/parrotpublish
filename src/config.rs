@@ -11,6 +11,7 @@ pub struct Config {
     pub markdown_extensions: Vec<String>,
     pub directories: ConfigDirectories,
     pub ignore: ConfigIgnore,
+    pub templates: ConfigTemplates,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -27,6 +28,12 @@ pub struct ConfigIgnore {
     pub dotfiles: bool,
     pub paths: Vec<String>,
     pub extensions: Vec<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub struct ConfigTemplates {
+    pub page: PathBuf,
 }
 
 impl Config {
