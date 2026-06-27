@@ -36,13 +36,15 @@ pub fn md_to_html(markdown: &str) -> String {
 
 pub fn replace_math(html_content: &str) -> String {
     let inline_math_rx = Regex::new(r#"(?s)<span class="math math-inline">(.*?)</span>"#).unwrap();
-    let html_content = inline_math_rx.replace_all(html_content, "<im>$1</im>").into_owned();
+    let html_content = inline_math_rx
+        .replace_all(html_content, "<im>$1</im>")
+        .into_owned();
 
     let block_math_rx = Regex::new(r#"(?s)<span class="math math-display">(.*?)</span>"#).unwrap();
-    block_math_rx.replace_all(&html_content, "<bm>$1</bm>").into_owned()
+    block_math_rx
+        .replace_all(&html_content, "<bm>$1</bm>")
+        .into_owned()
 }
-
-
 
 // Thank you gemini xD (hopefully I don't regret AI-generating this function... it's almost
 // definitely completely wrong).
@@ -58,7 +60,7 @@ fn sanitize_local_links(input: &str) -> String {
 
         // If it's already a properly formatted root-relative path, skip modification
         if path.starts_with('/') && path.ends_with('/') && !path.contains("%20") {
-            return caps[0].to_string(); 
+            return caps[0].to_string();
         }
 
         // Clean the path:
@@ -77,4 +79,3 @@ fn sanitize_local_links(input: &str) -> String {
 
     result.into_owned()
 }
-

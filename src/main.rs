@@ -1,11 +1,11 @@
 pub mod config;
 pub mod doc;
 pub mod file;
+pub mod format;
 pub mod ignore;
 pub mod link;
 pub mod reader;
 pub mod writer;
-pub mod format;
 
 use std::fs;
 

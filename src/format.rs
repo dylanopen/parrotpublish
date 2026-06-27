@@ -2,7 +2,6 @@ pub fn format_markdown(markdown: &str) -> String {
     expand_pmatrix_nested(markdown)
 }
 
-
 // Thanks to claude this time... (oh no! I'm becoming a vibe coder! Noooooooooooooo)
 pub fn expand_pmatrix_nested(input: &str) -> String {
     let mut output = String::new();
@@ -11,7 +10,7 @@ pub fn expand_pmatrix_nested(input: &str) -> String {
     while let Some(start_idx) = remaining.find(r"\pmatrix{") {
         // Push everything up to \pmatrix{
         output.push_str(&remaining[..start_idx]);
-        
+
         // Advance past "\pmatrix{"
         let body_start = start_idx + r"\pmatrix{".len();
         let mut brace_count = 1;
@@ -19,8 +18,11 @@ pub fn expand_pmatrix_nested(input: &str) -> String {
 
         // Find the matching closing brace
         for (idx, ch) in remaining[body_start..].char_indices() {
-            if ch == '{' { brace_count += 1; }
-            else if ch == '}' { brace_count -= 1; }
+            if ch == '{' {
+                brace_count += 1;
+            } else if ch == '}' {
+                brace_count -= 1;
+            }
 
             if brace_count == 0 {
                 body_end = body_start + idx;
@@ -39,4 +41,3 @@ pub fn expand_pmatrix_nested(input: &str) -> String {
     output.push_str(remaining);
     output
 }
-
