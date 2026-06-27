@@ -5,6 +5,7 @@ pub mod ignore;
 pub mod link;
 pub mod reader;
 pub mod writer;
+pub mod format;
 
 use std::fs;
 
