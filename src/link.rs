@@ -6,7 +6,7 @@ pub fn load_links(docs: &mut HashMap<String, Doc>) {
     let mut edges = Vec::new();
 
     for (name, doc) in docs.iter() {
-        for outlink_name in list_outlinks(doc.markdown.clone(), docs) {
+        for outlink_name in list_outlinks(name, doc.markdown.clone(), docs) {
             if docs.contains_key(&outlink_name) {
                 edges.push((name.clone(), outlink_name));
             }
@@ -23,7 +23,7 @@ pub fn load_links(docs: &mut HashMap<String, Doc>) {
     }
 }
 
-pub fn list_outlinks(source: String, markdowns: &HashMap<String, Doc>) -> HashSet<String> {
+pub fn list_outlinks(name: &str, source: String, markdowns: &HashMap<String, Doc>) -> HashSet<String> {
     let mut outlinks = HashSet::new();
     let mut source_slice = &source[0..source.len()];
 
@@ -33,6 +33,9 @@ pub fn list_outlinks(source: String, markdowns: &HashMap<String, Doc>) -> HashSe
             .find("|")
             .unwrap_or(999_999_999)
             .min(source_slice.find("]]").unwrap_or(999_999_999));
+        if outlink_end == 999_999_999 {
+            panic!("Invalid markdown in file {name}: unterminated wikilink: [[");
+        }
         let outlink_name = &source_slice[0..outlink_end];
         if !markdowns.contains_key(outlink_name) {
             continue;
