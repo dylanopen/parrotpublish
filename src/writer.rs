@@ -83,6 +83,6 @@ fn sanitize_local_links(input: &str) -> String {
 
 fn tag_dead_links(input: &str) -> String {
     input
-        .replace("<a href=\"/deadlink-", "<a class=deadlink href=\"")
-        .replace("DEADLINK ", "")
+        .replace("<a href=\"/deadlink-", "<a class=deadlink href=\"/")
+        .replace("deadlink-", "")
 }
