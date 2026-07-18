@@ -21,6 +21,30 @@ pub fn load_links(docs: &mut HashMap<String, Doc>) {
             other_doc.inlinks.push(from_doc);
         }
     }
+
+    let doc_keys: Vec<String> = docs.keys().map(|x| x.to_owned()).collect();
+    for (name, doc) in docs.iter_mut() {
+        let mut replacements = Vec::new();
+        let mut slice_index = 0;
+        while let Some(next) = &doc.markdown[slice_index..].find("[[") {
+            slice_index += next + 2;
+            let source_slice = &doc.markdown[slice_index..];
+            let outlink_end = source_slice
+                .find("|")
+                .unwrap_or(999_999_999)
+                .min(source_slice.find("]]").unwrap_or(999_999_999));
+            if outlink_end == 999_999_999 {
+                panic!("Invalid markdown in file {name}: unterminated wikilink: [[");
+            }
+            let outlink_name = &source_slice[0..outlink_end];
+            if !doc_keys.contains(&outlink_name.to_owned()) {
+                replacements.push(outlink_name.to_owned());
+            }
+        }
+        for replacement in replacements {
+            doc.markdown = doc.markdown.replace(&replacement, &format!("DEADLINK {replacement}"))
+        }
+    }
 }
 
 pub fn list_outlinks(name: &str, source: String, markdowns: &HashMap<String, Doc>) -> HashSet<String> {

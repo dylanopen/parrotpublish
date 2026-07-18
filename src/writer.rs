@@ -10,6 +10,7 @@ pub fn write_html(name: &str, doc: &Doc, config: &Config, template: &str) {
     let html_content = md_to_html(&doc.markdown);
     let html_content = replace_math(&html_content);
     let html_content = sanitize_local_links(&html_content);
+    let html_content = tag_dead_links(&html_content);
 
     let html = template
         .replace("{{title}}", name)
@@ -79,3 +80,10 @@ fn sanitize_local_links(input: &str) -> String {
 
     result.into_owned()
 }
+
+fn tag_dead_links(input: &str) -> String {
+    input
+        .replace("<a href=\"/deadlink-", "<a class=deadlink href=\"")
+        .replace("DEADLINK ", "")
+}
+
