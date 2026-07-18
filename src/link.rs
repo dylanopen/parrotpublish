@@ -42,12 +42,18 @@ pub fn load_links(docs: &mut HashMap<String, Doc>) {
             }
         }
         for replacement in replacements {
-            doc.markdown = doc.markdown.replace(&replacement, &format!("DEADLINK {replacement}"))
+            doc.markdown = doc
+                .markdown
+                .replace(&replacement, &format!("DEADLINK {replacement}"))
         }
     }
 }
 
-pub fn list_outlinks(name: &str, source: String, markdowns: &HashMap<String, Doc>) -> HashSet<String> {
+pub fn list_outlinks(
+    name: &str,
+    source: String,
+    markdowns: &HashMap<String, Doc>,
+) -> HashSet<String> {
     let mut outlinks = HashSet::new();
     let mut source_slice = &source[0..source.len()];
 

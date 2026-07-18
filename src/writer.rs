@@ -86,4 +86,3 @@ fn tag_dead_links(input: &str) -> String {
         .replace("<a href=\"/deadlink-", "<a class=deadlink href=\"")
         .replace("DEADLINK ", "")
 }
-
