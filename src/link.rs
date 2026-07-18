@@ -24,9 +24,6 @@ pub fn load_links(docs: &mut HashMap<String, Doc>) {
 
     let doc_keys: Vec<String> = docs.keys().map(|x| x.to_owned()).collect();
     for (name, doc) in docs.iter_mut() {
-        if name.contains("maths") {
-            dbg!();
-        }
         let mut replacements = Vec::new();
         let mut slice_index = 0;
         while let Some(next) = &doc.markdown[slice_index..].find("[[") {
