@@ -4,6 +4,7 @@ version = "0.2.0"
 edition = "2024"
 
 [dependencies]
+frontmatter-gen = "0.0.6"
 pathdiff = "0.2.3"
 pulldown-cmark = "0.13.4"
 regex = "1.12.4"

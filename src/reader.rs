@@ -6,7 +6,7 @@ use walkdir::WalkDir;
 use crate::config::Config;
 use crate::doc::Doc;
 use crate::ignore::should_ignore_doc;
-use crate::{file, format};
+use crate::{file, format, properties};
 
 pub fn read_docs(config: &Config) -> HashMap<String, Doc> {
     let mut markdowns: HashMap<String, Doc> = HashMap::new();
@@ -22,7 +22,8 @@ pub fn read_docs(config: &Config) -> HashMap<String, Doc> {
         let markdown = fs::read_to_string(path).unwrap().to_owned();
         let markdown = format::format_markdown(&markdown);
         _ = fs::write(path, &markdown);
-        let doc = Doc::new(markdown);
+        let (properties, markdown) = properties::parse(&markdown);
+        let doc = Doc::new(markdown.to_owned(), properties);
         markdowns.insert(filename, doc);
     }
     markdowns

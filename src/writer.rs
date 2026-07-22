@@ -1,22 +1,34 @@
 use std::fs;
 
+use frontmatter_gen::Value;
 use pulldown_cmark::{Options, Parser};
 use regex::{Captures, Regex};
 
 use crate::config::Config;
 use crate::doc::Doc;
 
-pub fn write_html(name: &str, doc: &Doc, config: &Config, template: &str) {
+pub fn write_html(name: &str, doc: &mut Doc, config: &Config, template: &str) {
     let html_content = md_to_html(&doc.markdown);
     let html_content = replace_math(&html_content);
     let html_content = sanitize_local_links(&html_content);
     let html_content = tag_dead_links(&html_content);
 
-    let html = template
-        .replace("{{title}}", name)
-        .replace("{{content}}", &html_content)
-        .replace("{{inlinks}}", &doc.inlinks.join("\n"))
-        .replace("{{outlinks}}", &doc.outlinks.join("\n"));
+    // Add the first h1 as the title if there's no frontmatter.
+    if doc.markdown.starts_with("#") {
+        doc.properties.insert(
+            "title".to_owned(),
+            Value::String(
+                (doc.markdown[2..doc.markdown.find("\n").unwrap_or(doc.markdown.len())]).to_owned(),
+            ),
+        );
+    }
+    doc.properties
+        .insert("content".to_owned(), Value::String(html_content));
+
+    let mut html = template.to_owned();
+    for property in &doc.properties {
+        html = html.replace(&format!("{{{{{}}}}}", property.0), property.1.as_str().unwrap());
+    }
 
     let name = name.replace(" ", "-");
 

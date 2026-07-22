@@ -4,6 +4,7 @@ pub mod file;
 pub mod format;
 pub mod ignore;
 pub mod link;
+pub mod properties;
 pub mod reader;
 pub mod writer;
 
@@ -22,7 +23,8 @@ fn main() {
 
     let template_page = fs::read_to_string(config.templates.page.clone())
         .expect("\u{1b}[91mCould not find the specified page template file");
-    for (name, doc) in docs {
-        writer::write_html(&name, &doc, &config, &template_page);
+    for (name, mut doc) in docs {
+        doc.insert_properties();
+        writer::write_html(&name, &mut doc, &config, &template_page);
     }
 }

@@ -44,8 +44,14 @@ pub fn load_links(docs: &mut HashMap<String, Doc>) {
         for replacement in replacements {
             doc.markdown = doc
                 .markdown
-                .replace(&format!("[[{replacement}]]"), &format!("[[deadlink-{replacement}]]"))
-                .replace( &format!("[[{replacement}|"), &format!("[[deadlink-{replacement}|"));
+                .replace(
+                    &format!("[[{replacement}]]"),
+                    &format!("[[deadlink-{replacement}]]"),
+                )
+                .replace(
+                    &format!("[[{replacement}|"),
+                    &format!("[[deadlink-{replacement}|"),
+                );
         }
     }
 }
